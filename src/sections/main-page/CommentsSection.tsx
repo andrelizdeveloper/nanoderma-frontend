@@ -1,12 +1,12 @@
 // Api
 import { useEffect, useState } from 'react';
-import { type GetCommentData, getCommentsApi, postCommentApi } from '../api';
+import { type GetCommentData, getCommentsApi, postCommentApi } from '../../api';
 
 // Components
-import PurpleButton from '../components/buttons/PurpleButton';
+import PurpleButton from '../../components/buttons/PurpleButton';
 
 // Hooks
-import useDateHelper from '../helpers/dateHelper';
+import useDateHelper from '../../helpers/dateHelper';
 
 type AlertOptions = 'success' | 'error' | null;
 

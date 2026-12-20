@@ -1,0 +1,80 @@
+---
+const sectionList: SectionData[] = [
+    {
+        subtitle: '',
+        title: 'NANODERMA y Registros',
+        description: `
+			NANODERMA es un auxiliar de la cicatrización, que surge en el ámbito de la 
+			fisicoquímica de nanometriales. Obtiene su registro de patente #356103, en marzo de 2018. 
+			Así mismo, obtiene su registro sanitario de COFEPRIS #2191C2018 SSA, en septiembre del 2019.
+		`,
+        bgImageClass: 'section-1-image',
+        id: 'nanoderma-title',
+    },
+
+    {
+        subtitle: '',
+        title: 'BUAP',
+        description: `
+			NANODERMA es un desarrollo orgullosamente de la Benemérita Universidad Autónoma de Puebla, BUAP. 
+			En su proceso de fabricación toma 25 etapas perfectamente controladas y sistematizadas. NANODERMA 
+			es un desarrollo que surge luego de más de 10 años de investigación, tiempo en el que se estudió de 
+			cerca a las zeolitas y la planta tournefortia. Pulsis Patent, trabaja de manera integrada con empresas
+			certificadas y especializadas como son: PHARMAPACK e ININ.
+		`,
+        bgImageClass: 'section-2-image',
+        id: 'buap-title',
+    },
+];
+
+type SectionData = {
+    title: string;
+    subtitle: string;
+    description: string;
+    bgImageClass: string;
+    id: string;
+};
+---
+
+{
+    sectionList.map((section, row) => (
+        <section class="bg-gray-100 flex flex-col-reverse md:grid md:grid-cols-2" id={section.id}>
+            <div
+                class:list={[
+                    'h-auto md:h-96 p-6 flex flex-col justify-center',
+                    {
+                        'md:order-1 bg-gray-800 text-white': row % 2 === 0,
+                        'md:order-2 bg-gray-100': row % 2 !== 0,
+                    },
+                ]}
+            >
+                <h2 class="text-sm">{section.subtitle}</h2>
+
+                <h2 class="text-xl font-medium">{section.title}</h2>
+
+                <p>{section.description}</p>
+            </div>
+
+            <div
+                class:list={[
+                    `${section.bgImageClass} h-60 md:h-auto`,
+                    { 'md:order-1': row % 2 !== 0, 'md:order-2': row % 2 === 0 },
+                ]}
+            />
+        </section>
+    ))
+}
+
+<style>
+    .section-1-image {
+        background-image: url('/images/sections/img1.jpeg');
+        background-size: cover;
+        background-position: center;
+    }
+
+    .section-2-image {
+        background-image: url('/images/sections/img2.jpeg');
+        background-size: cover;
+        background-position: center;
+    }
+</style>

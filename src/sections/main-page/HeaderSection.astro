@@ -1,0 +1,59 @@
+---
+// Components
+import PurpleButton from '../../components/buttons/PurpleButton';
+---
+
+<div id="contact-me-title"></div>
+
+<header
+    class="p-6 md:min-h-96 bg-purple-700 flex flex-col md:flex-row justify-center md:justify-between items-center text-center md:text-left gap-6 lg:px-40"
+>
+    <div class="flex flex-col gap-6">
+        <div class="text-white">
+            <h1 class="text-2xl text-white font-semibold">Casos de Éxito de NANODERMA</h1>
+            <h2 class="text-xl text-white">Presentados por Gerardo Lizarán</h2>
+            <p class="md:w-8/12">
+                Representante médico de Pulsis Patent, con 25 años de experiencia en el área de la
+                salud. Desarrollando este producto en el Puerto de Veracruz y demás ciudades.
+            </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center justify-center md:justify-start gap-6">
+            <a
+                href="https://wa.me/522291614442?text=Hola,%20buen%20día,%20me%20interesa%20saber%20sobre%20NANODERMA"
+                target="_blank"
+            >
+                <PurpleButton>
+                    <>
+                        <span class="text-white">Whatsapp</span>
+
+                        <svg
+                            class="w-6 h-6 text-white"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                        >
+                            <path
+                                stroke="currentColor"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M7 9h5m3 0h2M7 12h2m3 0h5M5 5h14c.6 0 1 .4 1 1v9c0 .6-.4 1-1 1h-6.6a1 1 0 0 0-.7.3l-2.9 2.5c-.3.3-.8.1-.8-.3V17c0-.6-.4-1-1-1H5a1 1 0 0 1-1-1V6c0-.6.4-1 1-1Z"
+                            ></path>
+                        </svg>
+                    </>
+                </PurpleButton>
+            </a>
+        </div>
+    </div>
+    <div class="min-h-40 min-w-40 border-2 border-white rounded-full bg-white header-pp"></div>
+</header>
+
+<style>
+    .header-pp {
+        background-image: url('/images/header/img1.jpg');
+        background-size: cover;
+        background-position: center;
+    }
+</style>

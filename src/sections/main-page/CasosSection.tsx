@@ -2,7 +2,7 @@
 import { useState } from 'react';
 
 // Components
-import PurpleButton from '../components/buttons/PurpleButton';
+import PurpleButton from '../../components/buttons/PurpleButton';
 
 export default function CasosSection() {
     const [isShowingPhotos, setIsShowingPhotos] = useState(false);
