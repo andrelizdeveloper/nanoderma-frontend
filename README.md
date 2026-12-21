@@ -1,54 +1,80 @@
-# Astro Starter Kit: Basics
+# NANODERMA Frontend
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio web de una sola página con los **casos de éxito de NANODERMA** de Gerardo Lizarán. Muestra información del producto, casos con fotos, avances, tips, videos y una sección de comentarios de los visitantes.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/withastro/astro/tree/latest/examples/basics)
-[![Open with CodeSandbox](https://assets.codesandbox.io/github/button-edit-lime.svg)](https://codesandbox.io/p/sandbox/github/withastro/astro/tree/latest/examples/basics)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/withastro/astro?devcontainer_path=.devcontainer/basics/devcontainer.json)
+Se publica en GitHub Pages: <https://gerardo-nanoderma.github.io/nanoderma-frontend>
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 🧰 Tecnologías
 
-![just-the-basics](https://github.com/withastro/astro/assets/2244813/a0a5533c-a856-4198-8470-2d67b1d7c554)
+- [Astro](https://astro.build) 4 (páginas y componentes estáticos)
+- [React](https://react.dev) 18 (componentes interactivos, hidratados con `client:*`)
+- [Tailwind CSS](https://tailwindcss.com) 3 (estilos)
+- TypeScript
+- [Axios](https://axios-http.com) para consumir la API REST de Supabase (comentarios)
+- Prettier + `prettier-plugin-astro` (formato)
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## 📁 Estructura del proyecto
 
 ```text
 /
-├── public/
-│   └── favicon.svg
+├── .github/workflows/        # CI/deploy (ci.yml) y automatizaciones de Claude
+├── public/                   # Archivos estáticos (favicon.svg, images/)
 ├── src/
-│   ├── components/
-│   │   └── Card.astro
-│   ├── layouts/
-│   │   └── Layout.astro
-│   └── pages/
-│       └── index.astro
+│   ├── api/index.ts          # Cliente axios y llamadas a Supabase (comentarios)
+│   ├── components/           # Componentes reutilizables
+│   │   ├── buttons/          # PurpleButton.tsx, WhiteButton.tsx
+│   │   ├── Footer.astro
+│   │   └── Topbar.astro
+│   ├── helpers/              # Utilidades (baseUrl.ts, dateHelper.ts)
+│   ├── layouts/Layout.astro  # Layout base de las páginas
+│   ├── pages/index.astro     # Única página; compone todas las secciones
+│   ├── sections/main-page/   # Secciones de la página principal
+│   │   ├── HeaderSection.astro
+│   │   ├── InfoSection.astro
+│   │   ├── CasosSection.tsx
+│   │   ├── AvancesSection.astro
+│   │   ├── MiTrabajoSection.astro
+│   │   ├── TipsSection.astro
+│   │   ├── VideosSection.tsx
+│   │   └── CommentsSection.tsx
+│   └── env.d.ts
+├── astro.config.mjs          # Integraciones, `site` y `base` (/nanoderma-frontend)
+├── tailwind.config.mjs
+├── tsconfig.json
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Las secciones de `index.astro` se muestran en este orden: Header, Info, Casos, Avances, Mi trabajo, Tips y Comentarios.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## 🧞 Comandos
 
-Any static assets, like images, can be placed in the `public/` directory.
+Se ejecutan desde la raíz del proyecto (se recomienda Node.js 22, la versión usada en CI):
 
-## 🧞 Commands
+| Comando                | Acción                                                  |
+| :--------------------- | :------------------------------------------------------ |
+| `npm install`          | Instala las dependencias                                |
+| `npm run dev`          | Inicia el servidor local en `localhost:4321`            |
+| `npm run build`        | Valida con `astro check` y genera el sitio en `./dist/` |
+| `npm run preview`      | Previsualiza el build localmente                        |
+| `npm run format`       | Formatea el código con Prettier                         |
+| `npm run format:check` | Verifica el formato (lo exige el CI)                    |
 
-All commands are run from the root of the project, from a terminal:
+## 📏 Reglas del proyecto
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+- **Formato:** Prettier es obligatorio (4 espacios, comillas simples, punto y coma, `printWidth` 100, `trailingComma: all`). Ejecuta `npm run format` antes de hacer commit.
+- **CI:** cada PR a `main` ejecuta `npm run build` (incluye `astro check`) y `npm run format:check`; ambos deben pasar.
+- **Despliegue:** cada push a `main` despliega automáticamente a GitHub Pages. No se debe subir código que no compile a `main`.
+- **Rutas y assets:** el sitio se sirve bajo el `base` `/nanoderma-frontend`. Usa el helper `baseUrl` (`src/helpers/baseUrl.ts`) para construir rutas a archivos de `public/`; no uses rutas absolutas fijas.
+- **Astro vs React:** usa componentes `.astro` para contenido estático y `.tsx` solo cuando se necesite interactividad (estado, eventos, llamadas a la API). Hidrátalos con `client:visible` o `client:load` según corresponda.
+- **Organización:** las secciones de la página van en `src/sections/`, los componentes reutilizables en `src/components/`, las llamadas HTTP en `src/api/` y las funciones auxiliares en `src/helpers/`.
+- **Estilos:** usa clases de Tailwind; evita CSS propio salvo que sea necesario.
+- **Imports:** agrúpalos con comentarios de categoría (`// Modules`, `// Components`, `// Sections`), como en el código existente.
+- **Idioma:** el contenido del sitio está en español.
+- **Estructura de commits/PR:** cambios pequeños y enfocados, siempre mediante Pull Request hacia `main`.
 
-## 👀 Want to learn more?
+## 🔌 API de comentarios
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Los comentarios se guardan en una tabla `comments` de Supabase, consumida vía REST desde `src/api/index.ts`:
+
+- `getCommentsApi()` → lista los comentarios, ordenados por `id` ascendente.
+- `postCommentApi(data)` → crea un comentario (`date`, `name`, `comment`, `imgLink`).
